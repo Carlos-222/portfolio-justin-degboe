@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin-junior DEGBOE — Comptabilité, Finance, Audit &amp; Contrôle</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --paper: #ffffff;
+      --ink: #16202a;
+      --muted: #52606d;
+      --navy: #1b365d;
+      --navy-dark: #10233e;
+      --slate-accent: #2c5282;
+      --soft-tint: #eef3f8;
+      --border: #d9e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--slate-accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* En-tête sobre et navigation par pages */
+    header {
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .identity-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .identity-name {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+
+    .identity-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--soft-tint);
+      color: var(--navy);
+    }
+
+    .nav-btn.active {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Conteneur principal */
+    .container {
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .panel {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--navy);
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      background-color: var(--navy-dark);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--soft-tint);
+      border-color: var(--navy);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .subcard {
+      background-color: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.15rem;
+    }
+
+    ul.clean {
+      padding-left: 1.15rem;
+      color: var(--ink);
+    }
+
+    ul.clean li {
+      margin-bottom: 0.4rem;
+      font-size: 0.93rem;
+    }
+
+    /* Liste structurée du parcours */
+    .parcours-list {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .parcours-entry {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+      background-color: #ffffff;
+    }
+
+    .parcours-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .parcours-period {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-accent);
+    }
+
+    .parcours-place {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .parcours-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Tableau sobre pour compétences / outils */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--soft-tint);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .notice {
+      background-color: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    .status-msg {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      min-height: 1.2rem;
+      margin-top: 0.6rem;
+    }
+
+    footer {
+      background-color: var(--paper);
+      border-top: 1px solid var(--border);
+      padding: 1.15rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-box {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      header, footer, .actions, .nav-btn {
+        display: none !important;
+      }
+      .page-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      body {
+        background: #ffffff;
+      }
+      .panel {
+        border: none;
+        padding: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="identity-brand">
+        <span class="identity-name">Justin-junior DEGBOE</span>
+        <span class="identity-sub">Comptabilité, Contrôle &amp; Audit • Analyse financière • Lomé</span>
+      </div>
+      <nav aria-label="Navigation principale">
+        <button class="nav-btn active" data-page="accueil" onclick="openPage('accueil')">Accueil &amp; CV</button>
+        <button class="nav-btn" data-page="parcours" onclick="openPage('parcours')">Parcours</button>
+        <button class="nav-btn" data-page="preuves" onclick="openPage('preuves')">Preuves &amp; Portfolio</button>
+        <button class="nav-btn" data-page="competences" onclick="openPage('competences')">Compétences</button>
+        <button class="nav-btn" data-page="contact" onclick="openPage('contact')">Contact &amp; LinkedIn</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PAGE 1 : ACCUEIL & SYNTHÈSE CV -->
+    <section id="page-accueil" class="page-view active">
+      <div class="panel">
+        <div class="page-kicker">Présentation professionnelle</div>
+        <h1>Justin-junior DEGBOE</h1>
+        <p class="lead">
+          Recherche de stage en Finance et Comptabilité | Analyse financière | Audit et Contrôle financier
+        </p>
+        <p>
+          Étudiant en Comptabilité, Contrôle et Audit (CCA) à l'Université de Lomé, ayant achevé la troisième année de Licence en 2025-2026, je dispose de connaissances académiques en comptabilité, analyse financière, contrôle de gestion, audit financier et fiscalité. Mon expérience en administration m'a permis de développer des capacités d'analyse de projets, de reporting et de suivi des activités. Je recherche un stage afin de mettre en pratique mes acquis théoriques, développer mes compétences techniques et acquérir une première expérience dans les métiers de la finance et de la comptabilité.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>Informations essentielles (CV)</h2>
+        <ul class="clean">
+          <li><strong>Formation en cours :</strong> Licence CCA — Université de Lomé (3e année achevée en 2025-2026 avec 156/180 crédits ; validation finale du diplôme en cours).</li>
+          <li><strong>Expérience :</strong> Stagiaire en administration chez NunyaLab, Lomé (septembre – décembre 2024).</li>
+          <li><strong>Localisation :</strong> Adidogomé, Lomé - Togo.</li>
+          <li><strong>Langues :</strong> Français (courant), Anglais (niveau académique), Éwé (langue locale).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAGE 2 : PARCOURS LISTÉ -->
+    <section id="page-parcours" class="page-view">
+      <div class="panel">
+        <div class="page-kicker">Formation &amp; Expérience</div>
+        <h2>Parcours académique et professionnel</h2>
+        <p class="lead">Liste chronologique du parcours de Justin-junior DEGBOE.</p>
+
+        <ul class="parcours-list">
+          <li class="parcours-entry">
+            <div class="parcours-top">
+              <span class="parcours-period">2023 – 2026 (3e année achevée en 2025-2026)</span>
+              <span class="parcours-place">Université de Lomé</span>
+            </div>
+            <div class="parcours-title">Licence en Comptabilité, Contrôle et Audit (CCA)</div>
+            <ul class="clean">
+              <li>Troisième année achevée en 2025-2026 avec 156/180 crédits.</li>
+              <li>Validation finale du diplôme en cours.</li>
+            </ul>
+          </li>
+
+          <li class="parcours-entry">
+            <div class="parcours-top">
+              <span class="parcours-period">Septembre 2024 – Décembre 2024</span>
+              <span class="parcours-place">NunyaLab, Lomé</span>
+            </div>
+            <div class="parcours-title">Stagiaire en administration</div>
+            <ul class="clean">
+              <li><strong>Analyse de projets :</strong> participation à l'identification et à la présélection de 10 porteurs de projets innovants, avec contribution à l'évaluation de leur viabilité.</li>
+              <li><strong>Reporting et suivi :</strong> rédaction de comptes rendus de réunions et suivi administratif des activités de formation.</li>
+              <li><strong>Coordination opérationnelle :</strong> contribution à l'organisation d'ateliers et de séminaires, notamment à travers la coordination logistique et la gestion des invitations.</li>
+            </ul>
+          </li>
+
+          <li class="parcours-entry">
+            <div class="parcours-top">
+              <span class="parcours-period">2023</span>
+              <span class="parcours-place">Lomé</span>
+            </div>
+            <div class="parcours-title">Baccalauréat Scientifique (Série D)</div>
+            <ul class="clean">
+              <li>Diplôme obtenu à Lomé avant l'entrée en filière Comptabilité, Contrôle et Audit.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAGE 3 : PREUVES DE TRAVAIL & IMPORTANCE DU PORTFOLIO -->
+    <section id="page-preuves" class="page-view">
+      <div class="panel">
+        <div class="page-kicker">Preuves de travail</div>
+        <h2>Travaux, missions et utilisation des outils</h2>
+        <p class="lead">
+          Un portfolio en finance, comptabilité, contrôle ou audit permet d'illustrer la rigueur d'exécution et la maîtrise des outils à travers des réalisations concrètes.
+        </p>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Évaluation et présélection de 10 projets innovants</h3>
+            <p class="lead" style="margin-bottom: 0.5rem;">NunyaLab • Septembre – Décembre 2024</p>
+            <ul class="clean">
+              <li>Identification et présélection de 10 porteurs de projets innovants.</li>
+              <li>Contribution à l'appréciation de la viabilité des dossiers présentés.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Reporting, suivi de formation &amp; coordination</h3>
+            <p class="lead" style="margin-bottom: 0.5rem;">NunyaLab • Septembre – Décembre 2024</p>
+            <ul class="clean">
+              <li>Rédaction de comptes rendus de réunions et suivi administratif des formations.</li>
+              <li>Organisation logistique d'ateliers et de séminaires et gestion des invitations.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Traitement et analyse sur Microsoft Excel</h3>
+            <p class="lead" style="margin-bottom: 0.5rem;">Niveau intermédiaire</p>
+            <ul class="clean">
+              <li>Tableaux croisés dynamiques, fonctions de recherche et de calcul.</li>
+              <li>Organisation, vérification et synthèse de données chiffrées.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Sage 100 Comptabilité i7 &amp; Power BI</h3>
+            <p class="lead" style="margin-bottom: 0.5rem;">Niveau débutant</p>
+            <ul class="clean">
+              <li>Prise en main de Sage 100 Comptabilité i7 pour le suivi comptable.</li>
+              <li>Premiers tableaux et visualisations de données sous Power BI.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>Respect de la confidentialité :</strong> conformément aux règles de confidentialité et d'intégrité professionnelle, aucune donnée confidentielle ou information sensible d'entreprise n'est publiée ; les présentations se limitent aux descriptions de missions et à des modèles anonymisés ou pédagogiques.
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 : COMPÉTENCES, OUTILS, QUALITÉS & LANGUES -->
+    <section id="page-competences" class="page-view">
+      <div class="panel">
+        <div class="page-kicker">Compétences &amp; Outils clés</div>
+        <h2>Compétences techniques, informatiques, qualités et langues</h2>
+
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          <div class="subcard">
+            <h3>Compétences techniques</h3>
+            <ul class="clean">
+              <li>Bases théoriques en comptabilité</li>
+              <li>Bases théoriques en analyse financière et mathématiques financières</li>
+              <li>Connaissances en contrôle de gestion et audit financier</li>
+              <li>Notions en fiscalité d'entreprise</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Qualités professionnelles &amp; langues</h3>
+            <ul class="clean">
+              <li>Rigueur et sens de l'organisation</li>
+              <li>Intégrité et respect de la confidentialité</li>
+              <li>Esprit d'analyse et de synthèse ; esprit d'équipe ; autonomie et capacité d'apprentissage</li>
+              <li><strong>Langues :</strong> Français (courant), Anglais (niveau académique), Éwé (langue locale)</li>
+            </ul>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Outil informatique</th>
+              <th>Niveau</th>
+              <th>Usage principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Microsoft Excel</td>
+              <td>Intermédiaire</td>
+              <td>Tableaux croisés dynamiques, fonctions de recherche et de calcul, analyse et traitement de données</td>
+            </tr>
+            <tr>
+              <td>Microsoft Word</td>
+              <td>Bon niveau</td>
+              <td>Rédaction de rapports, comptes rendus et documents structurés</td>
+            </tr>
+            <tr>
+              <td>Microsoft PowerPoint</td>
+              <td>Bonnes notions</td>
+              <td>Préparation de supports de présentation et synthèses</td>
+            </tr>
+            <tr>
+              <td>Sage 100 Comptabilité i7</td>
+              <td>Débutant</td>
+              <td>Notions de gestion comptable sur logiciel métier</td>
+            </tr>
+            <tr>
+              <td>Power BI</td>
+              <td>Débutant</td>
+              <td>Premiers tableaux de bord et restitution visuelle de données</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 5 : CONTACT & LINKEDIN -->
+    <section id="page-contact" class="page-view">
+      <div class="panel">
+        <div class="page-kicker">Contact &amp; Réseau</div>
+        <h2>Coordonnées, LinkedIn et prise de contact</h2>
+
+        <div class="subcard">
+          <h3>Coordonnées de Justin-junior DEGBOE</h3>
+          <ul class="clean">
+            <li><strong>Adresse :</strong> Adidogomé, Lomé - Togo</li>
+            <li><strong>Téléphone :</strong> +228 70 07 31 16</li>
+            <li><strong>E-mail :</strong> <a href="mailto:justinjuniordegboe@gmail.com">justinjuniordegboe@gmail.com</a></li>
+            <li><strong>LinkedIn :</strong> <a href="https://linkedin.com/in/jdegboe" target="_blank" rel="noopener">linkedin.com/in/jdegboe</a></li>
+          </ul>
+          <div class="actions">
+            <button class="btn btn-outline" type="button" onclick="copyText('justinjuniordegboe@gmail.com', 'E-mail copié.')">Copier l'e-mail</button>
+            <button class="btn btn-outline" type="button" onclick="copyText('+228 70 07 31 16', 'Numéro copié.')">Copier le téléphone</button>
+          </div>
+          <div class="status-msg" id="c-status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-box">
+      <span>Justin-junior DEGBOE — Adidogomé, Lomé - Togo</span>
+      <span><a href="mailto:justinjuniordegboe@gmail.com">justinjuniordegboe@gmail.com</a> • <a href="https://linkedin.com/in/jdegboe" target="_blank" rel="noopener">linkedin.com/in/jdegboe</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const pages = ["accueil", "parcours", "preuves", "competences", "contact"];
+
+    function openPage(pageName, updateHash = true) {
+      if (!pages.includes(pageName)) pageName = "accueil";
+
+      document.querySelectorAll(".page-view").forEach((el) => {
+        el.classList.toggle("active", el.id === "page-" + pageName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, "", "#" + pageName);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyText(value, message) {
+      navigator.clipboard.writeText(value).then(() => {
+        document.getElementById("c-status").textContent = message;
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      openPage(location.hash.replace("#", ""), false);
+    });
+
+    const initial = location.hash.replace("#", "");
+    if (initial) {
+      openPage(initial, false);
+    }
+  </script>
+</body>
+</html>
